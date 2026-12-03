@@ -1,0 +1,141 @@
+.bento-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.bento-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.btn-ui {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease, box-shadow 150ms ease, opacity 150ms ease;
+}
+
+.btn-ui:focus-visible,
+.input-ui:focus-visible,
+.history-item:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.btn-ui:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-ui:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-violet {
+  background-color: var(--brand-violet);
+  color: #FFFFFF;
+  box-shadow: var(--shadow-violet-btn);
+}
+.btn-violet:hover:not(:disabled) {
+  background-color: var(--brand-violet-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary-light {
+  background-color: #FFFFFF;
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+.btn-secondary-light:hover:not(:disabled) {
+  background-color: var(--bg-elevated);
+  border-color: var(--brand-violet);
+}
+
+.btn-danger-light {
+  background-color: var(--semantic-danger);
+  color: #FFFFFF;
+}
+.btn-danger-light:hover:not(:disabled) {
+  background-color: #BE123C;
+}
+
+.btn-emerald-light {
+  background-color: var(--semantic-success);
+  color: #FFFFFF;
+}
+.btn-emerald-light:hover:not(:disabled) {
+  background-color: #047857;
+}
+
+.input-ui {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.625rem 0.875rem;
+  background-color: #FFFFFF;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-btn);
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.input-ui:focus {
+  border-color: var(--brand-violet);
+  box-shadow: 0 0 0 3px var(--brand-violet-glow);
+}
+
+.badge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.badge-critical {
+  background-color: var(--semantic-danger-bg);
+  color: var(--semantic-danger);
+  border-color: var(--semantic-danger-border);
+}
+
+.badge-high {
+  background-color: var(--semantic-warning-bg);
+  color: var(--semantic-warning);
+  border-color: var(--semantic-warning-border);
+}
+
+.badge-clean {
+  background-color: var(--semantic-success-bg);
+  color: var(--semantic-success);
+  border-color: var(--semantic-success-border);
+}
+
+.badge-violet {
+  background-color: var(--brand-violet-soft);
+  color: var(--brand-violet-hover);
+  border-color: var(--border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

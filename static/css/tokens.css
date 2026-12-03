@@ -1,0 +1,95 @@
+:root {
+  --bg-canvas: #FFFFFF;
+  --bg-subtle: #F8F7FC;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F3F0FF;
+  --border-subtle: #E9E5F5;
+  --border-strong: #D4CCF0;
+
+  --text-primary: #0F0A1F;
+  --text-secondary: #4C4563;
+  --text-muted: #71698A;
+
+  --brand-violet: #7C3AED;
+  --brand-violet-hover: #6D28D9;
+  --brand-violet-soft: #F3E8FF;
+  --brand-violet-glow: rgba(124, 58, 237, 0.18);
+
+  --semantic-success: #059669;
+  --semantic-success-bg: #ECFDF5;
+  --semantic-success-border: #A7F3D0;
+
+  --semantic-warning: #D97706;
+  --semantic-warning-bg: #FFFBEB;
+  --semantic-warning-border: #FDE68A;
+
+  --semantic-danger: #E11D48;
+  --semantic-danger-bg: #FFF1F2;
+  --semantic-danger-border: #FECDD3;
+
+  --focus-ring: #7C3AED;
+  --shadow-card: 0 1px 3px rgba(15, 10, 31, 0.04), 0 6px 16px -4px rgba(124, 58, 237, 0.06);
+  --shadow-card-hover: 0 10px 25px -5px rgba(124, 58, 237, 0.12), 0 4px 10px -2px rgba(15, 10, 31, 0.04);
+  --shadow-violet-btn: 0 4px 14px 0 rgba(124, 58, 237, 0.30);
+
+  --radius-card: 0.875rem;
+  --radius-btn: 0.625rem;
+}
+
+::selection {
+  background-color: rgba(124, 58, 237, 0.18);
+  color: #0F0A1F;
+}
+
+body {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.brand-title {
+  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  line-height: 1.25;
+}
+
+.kpi-value {
+  font-size: clamp(1.4rem, 2.5vw, 1.85rem);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-metric {
+  font-variant-numeric: tabular-nums;
+}
+
+.mono-code {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@keyframes slideFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0.45); }
+  70% { box-shadow: 0 0 0 7px rgba(124, 58, 237, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(124, 58, 237, 0); }
+}
+
+.animate-enter {
+  animation: slideFadeIn 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.live-beacon {
+  animation: pulseRing 2s infinite;
+}

@@ -11,7 +11,7 @@ load_dotenv(BASE_DIR / ".env")
 class Settings:
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY", "").strip()
     GITHUB_TOKEN: str = os.getenv("GITHUB_TOKEN", "").strip()
-    CHAT_MODELS: tuple[str, ...] = ("gemini-2.5-flash", "gemini-2.0-flash")
+    CHAT_MODELS: tuple[str, ...] = ("gemini-3.5-flash-lite", "gemini-3.8-flash")
     EMBED_MODEL: str = "gemini-embedding-001"
     DATA_DIR: Path = BASE_DIR / "data"
     SQLITE_DB_PATH: Path = BASE_DIR / "data" / "pr_sentinel.db"
