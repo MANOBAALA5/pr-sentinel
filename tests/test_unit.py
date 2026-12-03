@@ -1,3 +1,4 @@
+from dataclasses import replace
 from app.ast_scanner import run_static_prescan
 from app.database import init_db, list_audit_logs, record_merge_decision, save_pr_review
 from app.rag_engine import bm25_search
@@ -32,9 +33,9 @@ def test_bm25_exact_identifier_lookup():
 def test_sqlite_review_and_hitl_audit_trail(tmp_path, monkeypatch):
     from app import config, database
 
-    test_db = tmp_path / "test_pr.db"
-    monkeypatch.setattr(config.settings, "SQLITE_DB_PATH", test_db)
-    monkeypatch.setattr(database.settings, "SQLITE_DB_PATH", test_db)
+    test_settings = replace(config.settings, SQLITE_DB_PATH=tmp_path / "test_pr.db")
+    monkeypatch.setattr(config, "settings", test_settings)
+    monkeypatch.setattr(database, "settings", test_settings)
 
     init_db()
     rep = PRReviewReport(
